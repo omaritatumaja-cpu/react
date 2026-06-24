@@ -1,0 +1,19 @@
+/* Add border with color to card */
+.card {
+  display: grid;
+  place-items: center;
+  border: 2px solid black; /* 2px border with black color */
+}
+
+/* Add a border color specifically for the card with an image */
+.card.card-image {
+  border-radius: 20px;
+  background-color: blue;
+  border: 2px solid white; /* White border */
+}
+
+/* Add a border color for card with image and title */
+.card.card-image-title {
+  text-transform: capitalize;
+  border: 2px solid red; /* Red border */
+}

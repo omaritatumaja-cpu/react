@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>React + TS on Phone</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Load React, ReactDOM, and Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- TypeScript/JSX code (transpiled in-browser) -->
+    <script type="text/babel" data-presets="typescript,react">
+      // 1. Simple Functional Component
+      const Greeting = ({ name }: { name: string }) => {
+        return <p>Hello, {name}! 👋</p>;
+      };
+
+      // 2. Component with State
+      const Counter = () => {
+        const [count, setCount] = React.useState(0);
+
+        return (
+          <div>
+            <p>Count: {count}</p>
+            <button onClick={() => setCount(count + 1)}>Increment</button>
+            <button onClick={() => setCount(count - 1)}>Decrement</button>
+          </div>
+        );
+      };
+
+      // 3. Component with Event Handling
+      const ButtonWithAlert = () => {
+        const handleClick = () => {
+          alert('Button clicked! 🎉');
+        };
+
+        return <button onClick={handleClick}>Click Me!</button>;
+      };
+
+      // 4. Component with Conditional Rendering
+      const ToggleMessage = () => {
+        const [showMessage, setShowMessage] = React.useState(false);
+
+        return (
+          <div>
+            <button onClick={() => setShowMessage(!showMessage)}>
+              {showMessage ? 'Hide Message' : 'Show Message'}
+            </button>
+            {showMessage && <p>This is a secret message! 🤫</p>}
+          </div>
+        );
+      };
+
+      // 5. Component with List Rendering
+      const List = ({ items }: { items: string[] }) => {
+        return (
+          <ul>
+            {items.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ul>
+        );
+      };
+
+      // 6. Parent Component that uses all the above components
+      const App = () => {
+        const items = ['Apple', 'Banana', 'Cherry', 'Date'];
+
+        return (
+          <div>
+            <h1>React + TypeScript Examples 🚀</h1>
+            <Greeting name="John" />
+            <Counter />
+            <ButtonWithAlert />
+            <ToggleMessage />
+            <List items={items} />
+          </div>
+        );
+      };
+
+      // Render the App component
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>

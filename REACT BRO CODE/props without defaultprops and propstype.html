@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student</title>
+
+
+</head>
+
+<body>
+  <div id="root"></div>
+
+
+
+
+
+<!-- React & ReactDOM (UMD builds) -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+<!-- Babel Standalone (for transpiling JSX/TypeScript in the browser) -->
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+
+
+
+
+
+
+
+    <!-- TypeScript/JSX code (transpiled in-browser) -->
+    <script type="text/babel" data-presets="typescript,react">
+    // 1 child co with props as replacement of object-Name
+    const Student1=(props)=>{
+      
+      return (<> <h1>{props.sf}</h1>
+      
+                 <p>Name : {props.name}</p>
+                 <p> age : {props.age} </p>
+                 <p> is he/she student: {props.isStudent? "Yes ":  "No"} </p>
+                 <p> is he/she living in Bujumbura?:{props.isBjaLivingPlace? "yes":"no"}</p>
+                 <p>living-place :{props.livinPlace}</p>
+                 <p> is he/she married:{props.isHeMarried?"Yes" : "No"}
+                 </p>
+      
+      
+      
+      
+      </>
+    );
+      
+      
+    };
+  // 2 child co without props as replacement of object-Name
+  const  Student2=({name,age,isStudent,sf})=>{
+    
+    return (<>
+    <h1>{sf}</h1>
+    <p> self-introduction : my name is {name} , he/she {age} old, and is he/she student ? : {isStudent ? "Yes,I am student" : " No,i am not student"} </p>
+  
+    
+    
+    
+    
+    
+    </>
+    
+    
+    );
+    
+    
+  }; 
+  // define P co for passing key(s)'s values to children co(s)
+  
+  const App=()=>{
+    
+    return ( <>
+      <Student1 sf="self-information"
+                name="Abdoul" 
+                age={27}  
+                isStudent={true}
+                isBjaLivingPlace={false}
+                livinPlace="Tr" />
+    <Student1 name="Omar" 
+              age={97} 
+              isStudent={false}
+              isHeMarried={false} 
+              isBjaLivingPlace={false}
+              livinPlace="Rge"
+              sf="self-information" />
+    <Student1 name="Salima" 
+              age={25} 
+              isHeMarried={true} 
+              isStudent={false}
+              sf="self-information"
+              isBjaLivingPlace={false}
+              livinPlace="Tz" />
+    <Student1 name="Madja" 
+              age={23} 
+              isStudent={false} 
+              isHeMarried={true} 
+              sf="self-information"
+              isBjaLivingPlace={true}
+              livinPlace="Bja"  />
+    <Student1 name="Hassan" 
+              age={28} 
+              isStudent={false}
+              sf="self-information"
+              isBjaLivingPlace={true}
+              livinPlace="Bja"
+              isHeMarried={true}  />
+    <Student2 name="Madja" 
+              age={23} 
+              sf="self-introduction"
+              isStudent={false}
+              isBjaLivingPlace={true}   />
+   <Student2 name="Hujatullah" 
+             age={22} 
+            sf="self-introduction"
+            isStudent={true}
+            isBjaLivingPlace={false}   />
+    
+    
+    
+    
+    </>
+    
+    );
+    
+    
+  };
+    
+    
+    
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  
+
+
+
+
+
+
+
+
+
+
+
+  
+</body>
+
+</html>

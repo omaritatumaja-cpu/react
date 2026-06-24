@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>managing state</title>
+  <!-- USEFUL LINKS -->
+
+  
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+</head>
+
+<body>
+  <div id="root"></div>
+  
+  
+  <!-- React & ReactDOM (UMD builds) -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  
+  <!-- Babel Standalone (for transpiling JSX/TypeScript in the browser) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- TypeScript/JSX code (transpiled in-browser) -->
+  <script type="text/babel" data-presets="typescript,react">
+      // Importing useState f        from React
+    const { useState } = React;
+
+    function Fun({items1}) {
+    
+      
+      // adding condition rendering
+      const v3=items1.length === 0 && <p>no item1 found </p>
+      // by adding this items=[] then no item found msg occurs in console
+      // adding an event handler on browser and handleClick is variable so to call it don't use ()
+      const vari=(event)=>console.log(event);
+      
+    
+      // mapping every item in array to list active all  list items for add css 
+  return ( <>
+      <h1>my list</h1>
+    {v3}
+      <ul className="list-group">
+  {items1.map((item,index)=>(
+    <li key={index} className="list-group-item active" onClick={vari}>{item}</li>
+     ))}
+     </ul>  
+    </>
+   );
+      
+
+      
+ };
+ function Funn({items2}) {
+   // mapping every item in array to list active  a list item for add css individually by accessing and updating declared elt In the React pour DOM and using destructuring and hook(useState() f )
+   
+   const [selectIndex,setselectIndex]=useState(-1) ;
+   
+   
+  
+   
+   const  v4=items2.length===0 && <p> no item2 found </p>
+   // to update the variable (selectIndex)
+   
+   return (<>
+   <h1>my list </h1>
+   {v4}
+    <ol className="list-group"> 
+    {items2.map((item,index)=>(
+      <li key={index} className={ selectIndex===index ? "list-group-item active" : "list-group-item"}onClick={()=>{setselectIndex(index)}}>{item}</li>
+    ))}
+    </ol>
+   </>
+  );
+   
+ };
+ 
+ 
+ 
+ 
+ function App() {
+   let items1=["monday","tuesday","wednesday","thursday","friday"];
+   let items2=["week day","weekend"];
+   // reassigning an variable urem
+      items2=[];
+      items2=["yesterday","today","tommorrow"]
+      //even thought adding onather similary co(<Funn items2={items2}/>) then these 2 cos gonna work independently
+   return (<>
+    <Fun items1={items1}/>
+    <Funn items2={items2}/>
+  
+    <Funn items2={items2}/>
+   </>
+  );
+ };
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  
+  
+  <!-- the following links is for javascript code(s) with defer attribute the page will be blocked -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

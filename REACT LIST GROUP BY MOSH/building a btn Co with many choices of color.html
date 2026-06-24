@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>button with many color choices</title>
+              <!-- USEFUL LINKS -->
+            
+            <!-- the following links is for css code(s)-->
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+
+<body>
+  <div id="root"></div>
+
+
+
+
+
+<!-- React & ReactDOM (UMD builds) -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+<!-- Babel Standalone (for transpiling JSX/TypeScript in the browser) -->
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+
+
+
+
+
+
+
+    <!-- TypeScript/JSX code (transpiled in-browser) -->
+    <script type="text/babel" data-presets="typescript,react">
+    const {ReactNode}=React;
+    
+    interface Props {
+      children:ReactNode;
+      // ? ina replace to put every time the key value in parent co this union operator ('|') means union so u can add all booystrap color that u wont and you can't set this color to other color type that you didn't add in interface
+    color ?:"danger"|"success"|"light"|"dark"|"primary"|"secondary";
+    onMouseUp : ()=>void ;
+    }
+    
+    // create 1 co and default color in 1 co and add to in parent co
+    
+    const Button=({children,color="success",onMouseUp})=>{
+      
+      return (<>
+      <button className={"btn g-5 btn-"+color} onMouseUp={onMouseUp}>{children}</button>
+            </>
+     );
+    };
+      const Button1 = ({ children, color="dark", onMouseUp }) => {
+    
+    return (<>
+      <button className={"btn offset-3 btn-"+color} onMouseUp={onMouseUp}>{children}</button>
+      
+      
+      
+      
+      
+      
+      </>
+     );
+    };
+      
+      // create parent co 
+    const App=()=>{
+    const  handleonMouseUp=()=>{console.log("hand up")};
+    return (<>
+      <Button color="success" onMouseUp={handleonMouseUp} >Button</Button>
+      <Button1 color="dark" onMouseUp={handleonMouseUp} >Button1</Button1>
+    </>
+   );
+      
+  }
+    
+    
+    
+    
+    
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+              <!-- the following links is for javascript code(s) with defer attribute the page will be blocked -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

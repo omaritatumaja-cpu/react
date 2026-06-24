@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>useContext Hook Example</title>
+
+  <!-- CSS Links -->
+  <!-- Bootstrap CSS for styling -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/REACT BRO CODE/multiple levels of co useContent hook.css">
+</head>
+
+<body>
+  <!-- Root div for React application -->
+  <div id="root"></div>
+
+  <!-- React & ReactDOM -->
+  <!-- Including React and ReactDOM libraries -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel for JSX and TypeScript transpiling -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- PropTypes for type checking -->
+  <script src="https://unpkg.com/prop-types/prop-types.js"></script>
+
+  <!-- JSX/TypeScript Code -->
+  <script type="text/babel" data-presets="typescript,react">
+    // Importing necessary hooks from React
+    const { useState, createContext, useContext } = React;
+
+    // Creating a Context to hold user information
+    const ColorContext = createContext();
+
+    // Top-level component that provides context values
+    function Co1() {
+      // State variables to hold user information
+      const [user, setUser] = useState("blue");
+      const [user1, setUser1] = useState("red");
+      const [user2, setUser2] = useState("green");
+
+      return (
+        // Providing context values to child components
+        <ColorContext.Provider value={{ user, user1, user2 }}>
+          <div className="box mt-3">
+            <h1>Co1</h1>
+            <h2>{`Hello, ${user} ${user1}`}</h2>
+            {/* Rendering the next component in the hierarchy */}
+            <Co2 />
+          </div>
+        </ColorContext.Provider>
+      );
+    }
+
+    // Component Co2 consumes context and renders Co3
+    function Co2() {
+      // Accessing context values
+      const { user, user1 } = useContext(ColorContext);
+      return (
+        <div className="box mt-3">
+          <h1>Co2</h1>
+          <h2>{`Come home ${user} ${user1}`}</h2>
+          {/* Rendering the next component in the hierarchy */}
+          <Co3 />
+        </div>
+      );
+    }
+
+    // Component Co3 consumes context and renders Co4
+    function Co3() {
+      // Accessing context values
+      const { user, user1 } = useContext(ColorContext);
+      return (
+        <div className="box mt-3">
+          <h1>Co3</h1>
+          <h2>{`Leo ${user} ${user1} is here`}</h2>
+          {/* Rendering the next component in the hierarchy */}
+          <Co4 />
+        </div>
+      );
+    }
+
+    // Component Co4 renders Co5
+    function Co4() {
+      return (
+        <div className="box mt-3">
+          <h1>Co4</h1>
+          {/* Rendering the next component in the hierarchy */}
+          <Co5 />
+        </div>
+      );
+    }
+
+    // Component Co5 renders Co6
+    function Co5() {
+      return (
+        <div className="box mt-3">
+          <h1>Co5</h1>
+          {/* Rendering the next component in the hierarchy */}
+          <Co6 />
+        </div>
+      );
+    }
+
+    // Component Co6 renders Co7
+    function Co6() {
+      return (
+        <div className="box mt-3">
+          <h1>Co6</h1>
+          {/* Rendering the next component in the hierarchy */}
+          <Co7 />
+        </div>
+      );
+    }
+
+    // Component Co7 consumes context and displays user information
+    function Co7() {
+      // Accessing context values
+      const { user } = useContext(ColorContext);
+      return (
+        <div className="box mt-3">
+          <h1>Co7</h1>
+          <h2>{`Welcome, ${user}`}</h2>
+        </div>
+      );
+    }
+
+    // Main App component rendering Co1
+    const App = () => {
+      return <Co1 />;
+    };
+
+    // Rendering the App component into the root div
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>passing children</title>
+              <!-- USEFUL LINKS -->
+            
+            <!-- the following links is for css code(s)-->
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+
+<body>
+  <div id="root"></div>
+
+
+
+
+
+<!-- React & ReactDOM (UMD builds) -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+<!-- Babel Standalone (for transpiling JSX/TypeScript in the browser) -->
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+
+
+
+
+
+
+
+    <!-- TypeScript/JSX code (transpiled in-browser) -->
+    <script type="text/babel" data-presets="typescript,react">
+    const {ReactNode}= React;
+    interface Props {
+      children:ReactNode;
+      
+      
+    };
+    const Alert1=({children}:Props)=>{
+      return ( 
+        <div className="alert alert-success">{children}</div>
+        
+        );
+      
+      
+      
+      
+      
+      
+    };
+    
+    
+    const  Alert2=({children}:Props)=>{
+      return (
+      <div className="alert alert-primary">{children}</div>
+        
+      );
+      
+      
+      
+    };
+    
+    
+    
+    
+    
+    function App() {
+      return (<>
+      <Alert1> i will be where you are </Alert1> 
+      <Alert2 >
+      <div>i am still here in the house of exile</div>
+      </Alert2>
+      <Alert1 children="hello,world"/>
+      
+         <Alert2 >
+      <h1>i am still here in the house of exile.
+      I will be where you are </h1>
+      </Alert2>
+         <Alert2 >
+      <h2 >Ommy dimpoz</h2>
+      <ul className="list-group">
+      <li className="list-group-item">hello</li>
+    <li className="list-group-item">hello</li>
+      <li className="list-group-item">hello</li>
+      <li className="list-group-item">hello</li>
+      <li className="list-group-item">hello</li>
+      
+      
+      
+      
+      </ul>
+      </Alert2>
+      
+      </>
+    );
+      
+      
+    };
+    
+    
+    
+    
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+
+
+
+
+
+
+
+
+
+
+            <!-- the following links is for javascript code(s) with defer attribute the page will be blocked -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+</body>
+
+</html>

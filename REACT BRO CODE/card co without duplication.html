@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Card Component</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/REACT/style-card-co.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React & ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- React Code -->
+  <script type="text/babel">
+    const Card = ({ name, description, imgSrc }) => {
+      return (
+        <div className="container mt-3">
+          <div className="card text-center border-primary">
+            <div className="card-body">
+              <img 
+                className="img-fluid border border-dark rounded mb-2" 
+                src={imgSrc} 
+                alt={name} 
+                style={{ maxWidth: "40%" }} 
+              />
+              <h2 className="card-title">{name}</h2>
+              <p className="card-text">{description}</p>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const cardData = [
+      { name: "Abdoul Karenzo", description: "He is a master's student and senior in programming", imgSrc: "/REACT/abdoulkarenzo.jpg" },
+      { name: "John Doe", description: "Software engineer and open-source contributor", imgSrc: "/REACT/johndoe.jpg" },
+      { name: "Jane Smith", description: "Full-stack developer and UI/UX designer", imgSrc: "/REACT/janesmith.jpg" },
+      { name: "Alex Brown", description: "Backend specialist and data analyst", imgSrc: "/REACT/alexbrown.jpg" }
+    ];
+    //{...card}This is the spread operator in JavaScript/JSX.The card variable represents the current object in the cardData array. For example:{ name: "Abdoul Karenzo", description: "He is a master's student...", imgSrc: "/REACT/abdoulkarenzo.jpg" }The {...card} syntax "spreads" the properties of the card object into the Card component as individual props.This is equivalent to writing: <Card key={index} name={card.name} description={card.description} imgSrc={card.imgSrc} />
+
+    const App = () => {
+      return (
+        <div className="container">
+          <div className="row">
+            {cardData.map((card, index) => (
+              <div className="col-md-6 col-lg-4" key={index}>
+                <Card {...card} />
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

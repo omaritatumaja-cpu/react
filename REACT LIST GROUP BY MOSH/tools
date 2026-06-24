@@ -1,0 +1,39 @@
+<div id="root"></div>
+
+
+
+
+
+<!-- React & ReactDOM (UMD builds) -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+<!-- Babel Standalone (for transpiling JSX/TypeScript in the browser) -->
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+
+
+
+
+
+
+
+    <!-- TypeScript/JSX code (transpiled in-browser) -->
+    <script type="text/babel" data-presets="typescript,react">
+    
+    
+    
+    
+    
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+
+
+
+
+
+
+
+
+
+

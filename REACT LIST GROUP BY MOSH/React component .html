@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>React Component</title>
+
+   
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Load React, ReactDOM, and Ba=""guff""bel -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+
+    <!-- TypeScript/JSX code (transpiled in-browser) create message component -->
+    <script type="text/babel" data-presets="typescript,react">
+   
+      function Message() {
+        const name=prompt("enter your name");
+        if (name) 
+          return <h1> {name} is my surname</h1> ;
+        
+          return  <h1> invalid name entered </h1> ; 
+        
+       
+      };
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<Message />);
+    </script>
+  </body>
+</html>

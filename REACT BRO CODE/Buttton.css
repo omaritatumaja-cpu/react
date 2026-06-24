@@ -1,0 +1,17 @@
+.btn {
+  background-color: red;
+  display: grid;
+  place-items:center;
+  border:2px solid blue;
+}
+.card {
+  border:2px solid black;
+  
+  
+}
+/* since the card-body tag is card tag's child then fist we must access his parent and then child      */
+
+.card-names {
+  
+  color:skyblue;
+}
